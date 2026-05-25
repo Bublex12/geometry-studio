@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Geometry Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="stage" aria-label="Генератор геометрических фигур">
+        <canvas id="artCanvas" width="1200" height="1200"></canvas>
+      </section>
+
+      <aside class="panel" aria-label="Настройки генератора">
+        <div class="brand">
+          <p>Geometry Studio</p>
+          <h1>Генератор эстетичных фигур</h1>
+        </div>
+
+        <label>
+          Язык
+          <select id="languageSelect">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="es">Español</option>
+          </select>
+        </label>
+
+        <div class="toolbar">
+          <button class="primary" id="generateBtn" type="button">Сгенерировать</button>
+          <button id="downloadBtn" type="button" title="Скачать PNG">PNG</button>
+        </div>
+
+        <div class="publish-box">
+          <label>
+            Название работы
+            <input id="workTitleInput" type="text" maxlength="42" placeholder="Например: Hex Orbit">
+          </label>
+          <button id="publishBtn" type="button">Выложить в библиотеку</button>
+        </div>
+
+        <label>
+          Стиль
+          <select id="styleSelect">
+            <option value="constellation">Орбиты</option>
+            <option value="crystal">Кристалл</option>
+            <option value="polygon">Многоугольник</option>
+            <option value="diagram">Чертеж</option>
+            <option value="formula">Формула</option>
+          </select>
+        </label>
+
+        <div class="formula-panel" id="formulaPanel">
+          <label>
+            x(t)
+            <textarea id="formulaX" rows="2" spellcheck="false">cos(5*t) * cos(t)</textarea>
+          </label>
+          <label>
+            y(t)
+            <textarea id="formulaY" rows="2" spellcheck="false">cos(5*t) * sin(t)</textarea>
+          </label>
+          <label>
+            Масштаб формулы
+            <input id="formulaScaleRange" type="range" min="120" max="430" value="285">
+          </label>
+          <label class="check">
+            <input id="formulaDetailsCheck" type="checkbox" checked>
+            Фоновые детали
+          </label>
+          <div class="formula-presets" aria-label="Пресеты формул">
+            <button data-formula="rose" type="button">Роза</button>
+            <button data-formula="lissajous" type="button">Лиссажу</button>
+            <button data-formula="orbit" type="button">Орбита</button>
+            <button data-formula="spiral" type="button">Спираль</button>
+          </div>
+          <p class="formula-note" id="formulaNote">Доступны t, u, n, a, PI, TAU, sin, cos, tan, abs, sqrt, pow.</p>
+        </div>
+
+        <label>
+          Сложность
+          <input id="complexityRange" type="range" min="3" max="10" value="6">
+        </label>
+
+        <label>
+          Толщина линий
+          <input id="strokeRange" type="range" min="1" max="9" value="4">
+        </label>
+
+        <label>
+          Акцент
+          <input id="accentRange" type="range" min="0" max="100" value="34">
+        </label>
+
+        <div class="swatches" aria-label="Палитра">
+          <button class="swatch active" data-palette="mono" type="button" title="Белый на черном"></button>
+          <button class="swatch neon" data-palette="neon" type="button" title="Неоновый"></button>
+          <button class="swatch warm" data-palette="warm" type="button" title="Теплый"></button>
+          <button class="swatch ink" data-palette="ink" type="button" title="Светлая бумага"></button>
+        </div>
+
+        <div class="color-panel">
+          <label>
+            Цвет фона
+            <input id="bgColorInput" type="color" value="#111111">
+          </label>
+          <label>
+            Цвет линий
+            <input id="lineColorInput" type="color" value="#f0f0eb">
+          </label>
+          <label>
+            Цвет акцента
+            <input id="accentColorInput" type="color" value="#ffffff">
+          </label>
+        </div>
+
+        <div class="toggles">
+          <label class="check">
+            <input id="grainCheck" type="checkbox" checked>
+            Зерно
+          </label>
+          <label class="check">
+            <input id="glowCheck" type="checkbox">
+            Свечение
+          </label>
+        </div>
+      </aside>
+    </main>
+
+    <section class="library" aria-label="Библиотека фигур">
+      <div class="library-head">
+        <div>
+          <p>Library</p>
+          <h2>Общая библиотека</h2>
+        </div>
+        <button id="clearLibraryBtn" type="button">Очистить</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <dialog class="work-dialog" id="workDialog">
+      <div class="dialog-grid">
+        <img id="dialogImage" alt="Выбранная геометрическая работа">
+        <div class="dialog-side">
+          <button class="dialog-close" id="dialogCloseBtn" type="button" aria-label="Закрыть">×</button>
+          <p class="dialog-kicker" id="dialogStyle"></p>
+          <h2 id="dialogTitle"></h2>
+          <dl id="dialogParams"></dl>
+          <div class="dialog-actions">
+            <button class="primary" id="cloneWorkBtn" type="button">Создать копию</button>
+            <button id="likeDialogBtn" type="button">Лайк</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
